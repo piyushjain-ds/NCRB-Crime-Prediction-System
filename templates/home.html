@@ -1,0 +1,154 @@
+{% extends "base.html" %}
+
+{% block title %}Home - NCRB AI Core{% endblock %}
+
+{% block content %}
+<div class="p-4 rounded-3 mb-4 stat-card" style="border-left: 5px solid #1e3c72;">
+    <h4 class="fw-bold mb-1" style="color: #1e3c72;">
+        <i class="fas fa-shield-alt me-2"></i> Welcome, {{ user }}!
+    </h4>
+    <p class="mb-0 text-muted" style="font-size: 13px;">
+        Crime Data Analysis & Prediction System &nbsp;|&nbsp; 
+        Source: NCRB District-wise IPC Crimes Dataset &nbsp;|&nbsp; 
+        B.Tech AI/ML Final Year Project
+    </p>
+</div>
+
+<div class="row g-3 mb-4">
+    <div class="col-sm-6 col-xl-4">
+        <div class="stat-card h-100 p-3 d-flex align-items-center gap-3">
+            <div class="rounded-circle d-flex align-items-center justify-content-center bg-danger bg-opacity-10 text-danger" style="width: 50px; height: 50px; font-size: 1.2rem;">
+                <i class="fas fa-database"></i>
+            </div>
+            <div>
+                <div class="fw-bold fs-5 text-dark">{{ stats.total_records }}</div>
+                <div class="text-muted" style="font-size: 12px; text-transform: uppercase; font-weight: 600;">District Records</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-sm-6 col-xl-4">
+        <div class="stat-card h-100 p-3 d-flex align-items-center gap-3">
+            <div class="rounded-circle d-flex align-items-center justify-content-center bg-primary bg-opacity-10 text-primary" style="width: 50px; height: 50px; font-size: 1.2rem;">
+                <i class="fas fa-map"></i>
+            </div>
+            <div>
+                <div class="fw-bold fs-5 text-dark">{{ stats.total_states }}</div>
+                <div class="text-muted" style="font-size: 12px; text-transform: uppercase; font-weight: 600;">States / UTs</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-sm-6 col-xl-4">
+        <div class="stat-card h-100 p-3 d-flex align-items-center gap-3">
+            <div class="rounded-circle d-flex align-items-center justify-content-center bg-info bg-opacity-10 text-info" style="width: 50px; height: 50px; font-size: 1.2rem;">
+                <i class="fas fa-map-marker-alt"></i>
+            </div>
+            <div>
+                <div class="fw-bold fs-5 text-dark">{{ stats.total_districts }}</div>
+                <div class="text-muted" style="font-size: 12px; text-transform: uppercase; font-weight: 600;">Districts Covered</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-sm-6 col-xl-4">
+        <div class="stat-card h-100 p-3 d-flex align-items-center gap-3">
+            <div class="rounded-circle d-flex align-items-center justify-content-center bg-warning bg-opacity-10 text-warning" style="width: 50px; height: 50px; font-size: 1.2rem;">
+                <i class="fas fa-chart-bar"></i>
+            </div>
+            <div>
+                <div class="fw-bold fs-5 text-dark">{{ stats.total_cases }}</div>
+                <div class="text-muted" style="font-size: 12px; text-transform: uppercase; font-weight: 600;">Total IPC Cases</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-sm-6 col-xl-4">
+        <div class="stat-card h-100 p-3 d-flex align-items-center gap-3">
+            <div class="rounded-circle d-flex align-items-center justify-content-center bg-danger bg-opacity-10 text-danger" style="width: 50px; height: 50px; font-size: 1.2rem;">
+                <i class="fas fa-user-slash"></i>
+            </div>
+            <div>
+                <div class="fw-bold fs-5 text-dark">{{ stats.total_murders }}</div>
+                <div class="text-muted" style="font-size: 12px; text-transform: uppercase; font-weight: 600;">Total Murders</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-sm-6 col-xl-4">
+        <div class="stat-card h-100 p-3 d-flex align-items-center gap-3">
+            <div class="rounded-circle d-flex align-items-center justify-content-center bg-success bg-opacity-10 text-success" style="width: 50px; height: 50px; font-size: 1.2rem;">
+                <i class="fas fa-robot"></i>
+            </div>
+            <div>
+                <div class="fw-bold fs-5 text-dark">{{ stats.total_predictions }}</div>
+                <div class="text-muted" style="font-size: 12px; text-transform: uppercase; font-weight: 600;">ML Predictions Made</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="stat-card mb-4 p-4">
+    <h6 class="fw-bold mb-3" style="color: #1e3c72;">
+        <i class="fas fa-info-circle text-info me-2"></i> About the Dataset
+    </h6>
+    <div class="row g-3" style="font-size: 13px; color: #495057;">
+        <div class="col-md-6">
+            <div class="mb-2">
+                <span class="fw-bold text-dark">Source:</span> National Crime Records Bureau (NCRB), Govt. of India
+            </div>
+            <div class="mb-2">
+                <span class="fw-bold text-dark">Available at:</span> data.gov.in / kaggle.com
+            </div>
+            <div class="mb-2">
+                <span class="fw-bold text-dark">Coverage:</span> District-wise IPC crimes across all states/UTs
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="mb-2">
+                <span class="fw-bold text-dark">Key columns:</span> State, District, Year, Murder, Rape, Kidnapping, Theft, Total_IPC_Crimes
+            </div>
+            <div class="mb-2">
+                <span class="fw-bold text-dark">ML prediction:</span> Risk level (Low / Medium / High) using Random Forest
+            </div>
+        </div>
+    </div>
+</div>
+
+<h6 class="mb-3 text-muted fw-bold" style="text-transform: uppercase; font-size: 11px; letter-spacing: 0.05em;">Quick Access</h6>
+<div class="row g-3">
+    <div class="col-md-4">
+        <a href="{{ url_for('predict') }}" class="text-decoration-none">
+            <div class="action-card h-100 p-4" style="border-left: 4px solid #ef4444;">
+                <i class="fas fa-brain fa-2x text-danger mb-3 d-block"></i>
+                <h6 class="fw-bold text-dark">Crime Risk Prediction</h6>
+                <p class="text-muted mb-0" style="font-size: 13px;">
+                    Enter district details to predict Low / Medium / High risk using our NCRB-trained Random Forest model.
+                </p>
+            </div>
+        </a>
+    </div>
+    <div class="col-md-4">
+        <a href="{{ url_for('dashboard') }}" class="text-decoration-none">
+            <div class="action-card h-100 p-4" style="border-left: 4px solid #3b82f6;">
+                <i class="fas fa-chart-bar fa-2x text-primary mb-3 d-block"></i>
+                <h6 class="fw-bold text-dark">Analytics Dashboard</h6>
+                <p class="text-muted mb-0" style="font-size: 13px;">
+                    6 Matplotlib charts — state rankings, year trends, crime type breakdown, top dangerous districts.
+                </p>
+            </div>
+        </a>
+    </div>
+    <div class="col-md-4">
+        <a href="{{ url_for('history') }}" class="text-decoration-none">
+            <div class="action-card h-100 p-4" style="border-left: 4px solid #22c55e;">
+                <i class="fas fa-history fa-2x text-success mb-3 d-block"></i>
+                <h6 class="fw-bold text-dark">Prediction History</h6>
+                <p class="text-muted mb-0" style="font-size: 13px;">
+                    All predictions stored securely in the MySQL database with district, year, and risk level logs.
+                </p>
+            </div>
+        </a>
+    </div>
+</div>
+{% endblock %}

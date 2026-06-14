@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Login - NCRB AI Core</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        body {
+            background-color: #f4f7f6;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .login-card {
+            background: white;
+            border: none;
+            /* Blue accent bar matching the navbar */
+            border-top: 5px solid #1e3c72;
+            border-radius: 15px;
+            padding: 40px;
+            width: 100%;
+            max-width: 420px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+        }
+        .brand-title {
+            color: #1e3c72;
+            font-size: 28px;
+            font-weight: 800;
+            letter-spacing: 1px;
+        }
+        .subtitle {
+            color: #6c757d;
+            font-size: 14px;
+            font-weight: 500;
+        }
+        .btn-login {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            border: none;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            transition: transform 0.2s;
+        }
+        .btn-login:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(30, 60, 114, 0.3);
+            color: white;
+        }
+        .form-control:focus {
+            border-color: #2a5298;
+            box-shadow: 0 0 0 0.25rem rgba(42, 82, 152, 0.25);
+        }
+        .demo-hint {
+            background-color: #e9ecef;
+            border-left: 4px solid #2a5298;
+            border-radius: 5px;
+            padding: 12px;
+            font-size: 13px;
+            color: #495057;
+            margin-top: 25px;
+        }
+    </style>
+</head>
+<body>
+    <div class="login-card">
+        <div class="text-center mb-4">
+            <div class="brand-title"><i class="fas fa-shield-alt me-2"></i>NCRB AI Core</div>
+            <div class="subtitle mt-2">Crime Data Analysis & Prediction System</div>
+        </div>
+
+        {% if error %}
+        <div class="alert alert-danger py-2 px-3 shadow-sm" style="font-size: 14px;">
+            <i class="fas fa-exclamation-circle me-1"></i> {{ error }}
+        </div>
+        {% endif %}
+
+        <form method="POST" action="/">
+            <div class="mb-3">
+                <label class="form-label text-secondary fw-bold" style="font-size: 12px; letter-spacing: 1px;">USERNAME</label>
+                <div class="input-group">
+                    <span class="input-group-text bg-white border-end-0"><i class="fas fa-user text-muted"></i></span>
+                    <input type="text" name="username" class="form-control border-start-0 ps-0" placeholder="Enter your username" required autofocus>
+                </div>
+            </div>
+            <div class="mb-4">
+                <label class="form-label text-secondary fw-bold" style="font-size: 12px; letter-spacing: 1px;">PASSWORD</label>
+                <div class="input-group">
+                    <span class="input-group-text bg-white border-end-0"><i class="fas fa-lock text-muted"></i></span>
+                    <input type="password" name="password" class="form-control border-start-0 ps-0" placeholder="Enter your password" required>
+                </div>
+            </div>
+            <button type="submit" class="btn btn-login btn-primary w-100 py-2">
+                <i class="fas fa-sign-in-alt me-2"></i>Secure Login
+            </button>
+        </form>
+
+        <div class="demo-hint text-center">
+            <i class="fas fa-info-circle me-1 text-primary"></i> 
+            <strong>Demo Access:</strong> admin / admin123
+        </div>
+    </div>
+</body>
+</html>

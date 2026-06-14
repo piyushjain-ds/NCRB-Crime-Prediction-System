@@ -1,0 +1,111 @@
+/* ============================================================
+   style.css — Custom styles for NCRB AI Core
+   Premium Light & Blue Enterprise Theme
+   ============================================================ */
+
+/* ── Global ── */
+body {
+    background-color: #f4f7f6;
+    color: #495057;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh; /* Keeps footer strictly at the bottom */
+}
+
+/* ── Premium Gradient Navbar ── */
+.navbar {
+    background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+    padding: 15px 0;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+.navbar-brand {
+    font-weight: 700;
+    font-size: 1.5rem;
+    letter-spacing: 1px;
+    color: white !important;
+}
+
+/* ── Navbar Links & Buttons ── */
+.nav-btn {
+    font-weight: 600;
+    border-radius: 20px;
+    padding: 8px 18px;
+    transition: all 0.3s ease;
+    color: rgba(255,255,255,0.85);
+    text-decoration: none;
+    border: 1px solid transparent;
+}
+
+.nav-btn:hover, .nav-btn.active {
+    background-color: rgba(255,255,255,0.1);
+    color: white !important;
+    transform: translateY(-2px);
+    border-color: rgba(255,255,255,0.5);
+}
+
+.logout-btn {
+    border-radius: 20px;
+    padding: 8px 20px;
+    font-weight: 600;
+}
+
+/* ── Universal Card Styles (Inherited by all pages) ── */
+.stat-card, .chart-card, .action-card {
+    background: white;
+    border-radius: 12px;
+    border: none;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.04);
+}
+
+.stat-card:hover, .action-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 15px rgba(0,0,0,0.08);
+}
+
+/* ── Main content wrapper ── */
+main {
+    flex: 1; /* Pushes the footer down dynamically */
+}
+
+/* ── Table Hover Styling ── */
+.table-hover tbody tr:hover {
+    background-color: rgba(30, 60, 114, 0.03); /* Subtle blue tint on hover */
+}
+
+/* ── Scrollbar (webkit) - Light Theme Variant ── */
+::-webkit-scrollbar { 
+    width: 8px; 
+    height: 8px; 
+}
+::-webkit-scrollbar-track { 
+    background: #f1f1f1; 
+    border-radius: 4px; 
+}
+::-webkit-scrollbar-thumb { 
+    background: #c1c1c1; 
+    border-radius: 4px; 
+}
+::-webkit-scrollbar-thumb:hover { 
+    background: #a8a8a8; 
+}
+
+/* ── Code elements ── */
+code {
+    color: #d63384; /* Bootstrap standard pink/red for code */
+    background: #f8f9fa;
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-size: 13px;
+    border: 1px solid #e9ecef;
+}
+
+/* ── Professional Footer ── */
+footer {
+    background-color: white;
+    color: #6c757d;
+    font-size: 13px;
+    border-top: 1px solid #e9ecef !important;
+}

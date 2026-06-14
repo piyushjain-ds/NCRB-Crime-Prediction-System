@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>{% block title %}NCRB AI Core{% endblock %}</title>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"/>
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}"/>
+</head>
+<body>
+
+{% if session.user %}
+<nav class="navbar navbar-expand-lg navbar-dark mb-4">
+    <div class="container">
+        <a class="navbar-brand" href="{{ url_for('home') }}">
+            <i class="fas fa-shield-alt me-2 text-white"></i> NCRB AI Core
+        </a>
+
+        <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navMenu">
+            <ul class="navbar-nav ms-auto align-items-lg-center gap-2">
+                <li class="nav-item">
+                    <a class="nav-btn {% if request.endpoint == 'predict' %}active{% endif %}" href="{{ url_for('predict') }}">
+                        <i class="fas fa-brain me-1"></i> Predict Risk
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-btn {% if request.endpoint == 'dashboard' %}active{% endif %}" href="{{ url_for('dashboard') }}">
+                        <i class="fas fa-chart-line me-1"></i> Analytics
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-btn {% if request.endpoint == 'history' %}active{% endif %}" href="{{ url_for('history') }}">
+                        <i class="fas fa-history me-1"></i> History
+                    </a>
+                </li>
+                <li class="nav-item ms-lg-3 me-2">
+                    <span class="text-warning fw-bold" style="font-size: 14px;">
+                        <i class="fas fa-user-circle me-1"></i> {{ session.user }}
+                    </span>
+                </li>
+                <li class="nav-item">
+                    <a class="btn btn-danger logout-btn btn-sm" href="{{ url_for('logout') }}">
+                        <i class="fas fa-sign-out-alt me-1"></i> Logout
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </div>
+</nav>
+{% endif %}
+
+<main class="container mb-5">
+    {% block content %}{% endblock %}
+</main>
+
+<footer class="text-center text-muted py-4 border-top mt-auto" style="background-color: white; font-size: 13px;">
+    <div class="container">
+        <strong>Crime Data Analysis & Prediction System</strong> <br>
+        Source: National Crime Records Bureau (NCRB) &nbsp;|&nbsp; B.Tech AI/ML Final Year Project &nbsp;|&nbsp; &copy; 2026
+    </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+{% block scripts %}{% endblock %}
+
+</body>
+</html>
